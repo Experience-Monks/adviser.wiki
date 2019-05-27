@@ -22,3 +22,45 @@ Adviser is expecting an object with all the defined rules, like:
 To define a rule, you should create a class the inherit from `Adviser.Rule`; once you have the class you can use the rule lifecycle method to implement your rule.
 
 #### Rule lifecycle
+
+1. Constructor - Called when the rule is parsed by the engine
+2. run - Action rule method called when the engine runs the rule
+3. ruleExecutionFailed - Called when the rule execution failed
+4. ruleExecutionEnded - Called when the rule execution ended
+
+#### Example
+
+```
+class MinVulnerabilityAllowed extends Adviser.Rule {
+  constructor(context) {
+    console.log(context);
+  }
+
+  run(sandbox) {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        sandbox.report({ message: 'lalalalalalal' });
+        resolve();
+      }, 3000);
+    });
+  }
+
+  ruleExecutionFailed(feedback, error) {
+    console.log(feedback);
+  }
+
+  ruleExecutionEnded(feedback) {
+    console.log(feedback);
+  }
+}
+
+MinVulnerabilityAllowed.meta = {
+  category: 'Vulnerabilities',
+  description: 'To be fill',
+  recommended: true,
+  docsUrl: 'https://github..com/jam3/',
+  schema: {
+    enum: ['low', 'moderate', 'high', 'critical']
+  }
+};
+```

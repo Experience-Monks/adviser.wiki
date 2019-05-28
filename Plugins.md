@@ -53,6 +53,16 @@ class MinVulnerabilityAllowed extends Adviser.Rule {
     console.log(feedback);
   }
 }
+
+MinVulnerabilityAllowed.meta = {
+  category: 'Vulnerabilities',
+  description: 'To be fill',
+  recommended: true,
+  docsUrl: 'https://github..com/jam3/',
+  schema: {
+    enum: ['low', 'moderate', 'high', 'critical']
+  }
+};
 ```
 
 ### Testing
